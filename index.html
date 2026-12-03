@@ -39,7 +39,9 @@ input[type=checkbox]{accent-color:var(--brand)}
 /* Vùng làm việc: bản đồ + bảng bên */
 .ws{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;margin-top:16px;height:max(540px,calc(100dvh - 300px))}
 .ws>.ck-the{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
-#mapwrap{position:relative;flex:1;min-height:0}
+#mapwrap{position:relative;flex:1;min-height:0;container-type:size}
+/* khung bản đồ hẹp: thanh vẽ xuống dưới nút Lớp bản đồ */
+@container (max-width:600px){ #mapwrap .mapbtns{top:56px;right:10px;overflow-x:auto;scrollbar-width:none} }
 #map{position:absolute;inset:0;background:var(--soft)}
 .mapbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 14px;border-top:1px solid var(--mau-line);font-size:12.5px;color:var(--muted)}
 .mapbar .sp{flex:1}
@@ -89,7 +91,7 @@ h4:first-child{margin-top:0}
 .stale{background:var(--warn-bg);color:var(--warn-fg);padding:7px 10px;border-radius:9px;font-size:13px;margin-bottom:10px;display:none}
 
 /* Màn chào trên bản đồ */
-#welcome{position:absolute;inset:0;display:grid;place-items:center;z-index:1000;background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter:blur(2px);padding:16px}
+#welcome{position:absolute;inset:0;display:grid;place-items:center;z-index:1100;background:color-mix(in srgb,var(--page) 78%,transparent);backdrop-filter:blur(2px);padding:16px}
 #welcome .box{background:var(--mau-card);border:2px dashed var(--brand-200);border-radius:var(--r-lg);padding:30px 34px;text-align:center;max-width:470px;box-shadow:var(--sh-2)}
 #welcome h2{margin:10px 0 6px;font-size:20px}
 #welcome p{color:var(--muted);margin:0 0 16px;font-size:14px}
@@ -100,6 +102,33 @@ h4:first-child{margin-top:0}
 .mapbtns button{height:30px;padding:0 10px;white-space:nowrap;border:0;border-radius:8px;background:none;color:var(--ink-phu);font:500 13px var(--font);cursor:pointer}
 .mapbtns button:hover{background:var(--hover-bg)}
 .mapbtns button.on{background:var(--brand-100);color:var(--brand-700)}
+/* Bảng lớp bản đồ (góc phải trên) */
+.lop{position:absolute;top:10px;right:10px;left:10px;z-index:1001;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}
+.lop>*{pointer-events:auto}
+.lop-nut{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border:1px solid var(--mau-line);border-radius:10px;background:var(--mau-card);color:var(--mau-ink);font:600 14px var(--font);cursor:pointer;box-shadow:var(--sh-2)}
+.lop-nut:hover{background:var(--soft)}
+.lop-nut[aria-expanded="true"]{border-color:var(--brand-200);box-shadow:0 0 0 3px var(--brand-100)}
+.lop-nut[aria-expanded="true"] .ck-mui{transform:rotate(180deg)}
+.lop-nut svg{width:17px;height:17px}
+.lop-bang{box-sizing:border-box;width:320px;max-width:100%;max-height:min(70vh,calc(100cqh - 84px));overflow:auto;padding:12px 14px;background:var(--mau-card);border:1px solid var(--mau-line);border-radius:var(--r);box-shadow:var(--sh-2)}
+.lop-bang[hidden]{display:none}
+.lop-nhan{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px}
+.lop-nhan:not(:first-child){margin-top:14px}
+.lop-nen{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lop-nen button{box-sizing:border-box;min-width:0;min-height:38px;padding:4px 10px;border:1px solid var(--mau-line);border-radius:9px;background:var(--mau-card);color:var(--ink-phu);font:500 13.5px var(--font);text-align:left;cursor:pointer}
+.lop-nen button:hover{background:var(--soft)}
+.lop-nen button.chon{border-color:var(--brand);background:var(--brand-50);color:var(--brand-700);font-weight:600;box-shadow:inset 0 0 0 1px var(--brand)}
+.lop-dong{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.lop-dong b{display:block;font-size:14px;font-weight:600}
+.lop-dong small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.cong-tac{appearance:none;-webkit-appearance:none;flex:none;width:36px;height:21px;margin:1px 0 0;border-radius:99px;background:var(--border-strong);position:relative;cursor:pointer;transition:background .15s;padding:0;border:0}
+.cong-tac::after{content:"";position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.cong-tac:checked{background:var(--brand)}
+.cong-tac:checked::after{transform:translateX(14px)}
+.lop-nam{display:flex;align-items:center;gap:6px;padding:0 0 4px 46px;font-size:13px;color:var(--muted)}
+.lop-nam input{box-sizing:border-box;width:78px;padding:4px 6px;font-size:13px}
+.lop-ghi{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.4}
+@media (prefers-reduced-motion:reduce){.cong-tac,.cong-tac::after{transition:none}}
 .kink-x{color:#dc2626;font-weight:900;font-size:16px;line-height:16px;text-align:center;text-shadow:0 0 2px #fff,0 0 2px #fff}
 .leaflet-container{font:13px var(--font)}
 
@@ -125,7 +154,6 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--mau-line);display:flex;j
   .ck-ph-nut .ck-btn.icon{flex:0 0 44px}
   .verdict{flex-direction:column;align-items:flex-start;gap:2px}
   .frm{grid-template-columns:1fr}
-  .mapbtns{right:52px;overflow-x:auto;scrollbar-width:none}
 }
 </style>
 </head>
@@ -158,6 +186,23 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--mau-line);display:flex;j
       <section class="ck-the">
         <div id="mapwrap">
           <div id="map"></div>
+          <div class="lop">
+            <button type="button" class="lop-nut" id="mLayers" aria-expanded="false" aria-controls="lopPanel"><span id="mLayersIco"></span>Lớp bản đồ<svg class="ck-mui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="lop-bang" id="lopPanel" hidden>
+              <div class="lop-nhan">Nền bản đồ</div>
+              <div class="lop-nen" id="lopNen">
+                <button type="button" data-nen="osm">Bản đồ</button>
+                <button type="button" data-nen="topo">Địa hình</button>
+                <button type="button" data-nen="sat">Vệ tinh (mới nhất)</button>
+                <button type="button" data-nen="sat2020">Vệ tinh (2020)</button>
+              </div>
+              <div class="lop-nhan">Lớp tham chiếu</div>
+              <label class="lop-dong"><input type="checkbox" class="cong-tac" id="ovForest"><span><b>Rừng năm 2020</b><small>EU JRC GFC2020 v4 · bản đồ rừng tham chiếu EUDR</small></span></label>
+              <label class="lop-dong"><input type="checkbox" class="cong-tac" id="ovLoss"><span><b>Mất độ che phủ cây <span id="lossYrs">2021–2024</span></b><small>Hansen/UMD qua Global Forest Watch</small></span></label>
+              <div class="lop-nam">Năm mất rừng: <input id="lossFrom" type="number" min="2001" max="2025" value="2021" aria-label="Từ năm"> – <input id="lossTo" type="number" min="2001" max="2025" value="2024" aria-label="Đến năm"></div>
+              <p class="lop-ghi">Lớp tham chiếu chỉ để soát bằng mắt (độ phân giải 10–30 m), không phải bằng chứng mất rừng. Ảnh vệ tinh 2020 là ảnh Esri lưu ngày 16/12/2020, sát mốc EUDR 31/12/2020.</p>
+            </div>
+          </div>
           <div class="mapbtns">
             <button id="mDrawPoly" title="Vẽ lô đa giác">⬠ Vẽ lô</button>
             <button id="mDrawPt" title="Vẽ lô điểm">• Lô điểm</button>
@@ -219,11 +264,8 @@ dialog .df{padding:12px 18px;border-top:1px solid var(--mau-line);display:flex;j
               <div class="row2"><button class="nut-nho chinh" id="rScan">Quét rủi ro</button></div>
             </div>
             <div class="card">
-              <b>Lớp tham chiếu (raster, chỉ để xem)</b>
-              <p>Để soát bằng mắt; độ phân giải 10–30 m, không phải bằng chứng mất rừng.</p>
-              <label style="display:block;margin-top:6px;font-size:13.5px"><input type="checkbox" id="ovLoss"> Mất độ che phủ cây (Hansen/UMD qua GFW), năm
-                <input id="lossFrom" type="number" value="2021" style="width:70px"> – <input id="lossTo" type="number" value="2024" style="width:70px"></label>
-              <label style="display:block;margin-top:6px;font-size:13.5px"><input type="checkbox" id="ovForest"> Rừng năm 2020 (EU JRC GFC2020)</label>
+              <b>Lớp tham chiếu (raster)</b>
+              <p>Rừng năm 2020 và mất độ che phủ cây: bật trong nút <b>Lớp bản đồ</b> ở góc phải bản đồ.</p>
             </div>
             <h4>Lô bị gắn cờ</h4>
             <div id="rresults"><div class="empty">Chưa quét.</div></div>
@@ -308,6 +350,7 @@ window.CRCK_CAU_HINH = {
   chanMenu: 'Kiểm tra lô EUDR',
   hinh: {
     bando: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    lop: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
     loi: '<circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/>',
     canh: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
     khien: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M12 9v4M12 16h.01"/>',
@@ -660,18 +703,25 @@ function updateUndo(){ $('#bUndo').disabled=!S.hist.length; $('#bRedo').disabled
 
 /* ===================== Map ===================== */
 const map=L.map('map',{zoomControl:true, preferCanvas:false}).setView([13.9,107.2],6);
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 const bases={
-  'Đường phố (OSM)':L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
-  'Vệ tinh (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),
-  'Địa hình (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}),
+  osm:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}),
+  topo:L.tileLayer(ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Topo'}),
+  sat:L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery'}),
+  // Esri World Imagery Wayback, bản lưu 2020-12-16 (release 29260)
+  sat2020:L.tileLayer('https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/29260/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri World Imagery Wayback 2020-12-16'}),
 };
-bases['Vệ tinh (Esri)'].addTo(map);
-L.control.layers(bases,null,{position:'topright'}).addTo(map);
+let nenHienTai=null;
+function chonNen(k){ if(!bases[k]) k='sat'; if(nenHienTai) map.removeLayer(bases[nenHienTai]); bases[k].addTo(map).bringToBack(); nenHienTai=k;
+  document.querySelectorAll('#lopNen button').forEach(b=>b.classList.toggle('chon',b.dataset.nen===k));
+  try{ localStorage.setItem('mc_nen',k); }catch(e){} }
+let nenLuu='sat'; try{ nenLuu=localStorage.getItem('mc_nen')||'sat'; }catch(e){}
+chonNen(nenLuu);
 L.control.scale({imperial:false}).addTo(map);
 const plotLayer=L.featureGroup().addTo(map), riskLayerG=L.featureGroup().addTo(map), ovlLayer=L.featureGroup().addTo(map), kinkLayer=L.featureGroup().addTo(map);
 let lossLayer=null; const forestLayer=L.tileLayer.wms('https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/wms.py',{layers:'gfc2020_v4',format:'image/png',transparent:true,opacity:.6,attribution:'EU JRC GFC2020 v4'});
 function makeLoss(){ const a=+$('#lossFrom').value||2021, b=+$('#lossTo').value||2024;
-  return L.tileLayer(`https://tiles.globalforestwatch.org/umd_tree_cover_loss/latest/dynamic/{z}/{x}/{y}.png?start_year=${a}&end_year=${b}&tree_cover_density_threshold=30&render_type=true_color`,{maxZoom:12,maxNativeZoom:12,opacity:.85,attribution:'Hansen/UMD/Google/USGS/NASA via GFW'}); }
+  return L.tileLayer(`https://tiles.globalforestwatch.org/umd_tree_cover_loss/latest/dynamic/{z}/{x}/{y}.png?start_year=${a}&end_year=${b}&tree_cover_density_threshold=30&render_type=true_color`,{maxZoom:19,maxNativeZoom:12,opacity:.85,attribution:'Hansen/UMD/Google/USGS/NASA via GFW'}); }
 map.pm.setGlobalOptions({snappable:true, snapDistance:15, allowSelfIntersection:true});
 map.on('mousemove',e=>$('#cursor').textContent=`${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`);
 
@@ -850,7 +900,16 @@ $('#rDemo').onclick=()=>{ const b=plotLayer.getBounds(); if(!b.isValid()){ toast
 $('#rScan').onclick=()=>scanRisk();
 $('#bRisk').onclick=()=>{ showTab('risk'); if(S.riskLayers.length) scanRisk(); else toast('Thêm lớp rủi ro (file, vẽ tay hoặc lớp mẫu) rồi quét'); };
 $('#ovLoss').onchange=e=>{ if(lossLayer){ map.removeLayer(lossLayer); lossLayer=null; } if(e.target.checked){ lossLayer=makeLoss().addTo(map); } };
-['#lossFrom','#lossTo'].forEach(s=>$(s).onchange=()=>{ if($('#ovLoss').checked){ $('#ovLoss').onchange({target:{checked:true}}); } });
+['#lossFrom','#lossTo'].forEach(s=>$(s).onchange=()=>{ $('#lossYrs').textContent=`${$('#lossFrom').value}–${$('#lossTo').value}`; if($('#ovLoss').checked){ $('#ovLoss').onchange({target:{checked:true}}); } });
+// nút "Lớp bản đồ": mở/đóng bảng, bấm ra ngoài thì đóng
+const lopNut=$('#mLayers'), lopBang=$('#lopPanel');
+const moLop=mo=>{ lopBang.hidden=!mo; lopNut.setAttribute('aria-expanded',String(mo)); };
+lopNut.onclick=e=>{ e.stopPropagation(); moLop(lopBang.hidden); };
+lopBang.addEventListener('click',e=>e.stopPropagation());
+L.DomEvent.disableClickPropagation($('.lop')); L.DomEvent.disableScrollPropagation(lopBang);
+document.addEventListener('click',()=>moLop(false));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !lopBang.hidden) moLop(false); });
+$('#lopNen').onclick=e=>{ const b=e.target.closest('[data-nen]'); if(b) chonNen(b.dataset.nen); };
 $('#ovForest').onchange=e=> e.target.checked?forestLayer.addTo(map):map.removeLayer(forestLayer);
 
 /* ===================== Tools tab ===================== */
@@ -948,7 +1007,7 @@ addEventListener('keydown',e=>{
 /* ===================== Khung CRCK ===================== */
 [['bUndo','hoan',''],['bRedo','lam',''],['bOpen','mo','Mở file'],['bFix','sua','Tự sửa'],['bRisk','khien','Quét rủi ro'],['bExport','xuat','Xuất']]
   .forEach(([id,ic,t])=>$('#'+id).innerHTML=CRCK.hinh(ic)+(t?`<span>${t}</span>`:''));
-$('#phIco').innerHTML=CRCK.hinh('bando'); $('#wIco').innerHTML=CRCK.hinh('bando');
+$('#phIco').innerHTML=CRCK.hinh('bando'); $('#mLayersIco').innerHTML=CRCK.hinh('lop'); $('#wIco').innerHTML=CRCK.hinh('bando');
 // ô tìm trên thanh trên → lọc bảng lô
 CRCK.khiTim=q=>{ $('#q').value=q; S.filter='all'; showTab('plots'); renderPlots(); return true; };
 const ckTimO=$('#ckTimO'); if(ckTimO) ckTimO.addEventListener('input',()=>{ $('#q').value=ckTimO.value; renderPlots(); });
