@@ -630,7 +630,9 @@ function applyFixes(codes, uids){
   if(codes.has('G15')) for(const p of S.plots) if(inScope(p) && p.issues.some(i=>i.code==='G15')) p.dead='Trùng lặp — đã xóa';
   if(codes.has('D1')) for(const p of S.plots){ if(!inScope(p)||p.dead) continue;
     for(const i of p.issues.filter(i=>i.code==='D1'&&i.fix)){ const a=byUid.get(i.ref); if(!a||a.dead) continue;
-      try{ const d=turf.difference(turf.featureCollection([p.f,a.f])); if(d) p.f.geometry=d.geometry; else p.dead='Bị lô khác che phủ hoàn toàn'; }catch(e){} } }
+      // nới lô trước ra 15 cm rồi mới trừ: làm tròn 6 chữ số (~10 cm) sau đó không làm hai lô chồng lại
+      let cut=a.f; try{ const b=turf.buffer(a.f,0.15,{units:'meters'}); if(b) cut=b; }catch(e){}
+      try{ const d=turf.difference(turf.featureCollection([p.f,cut])); if(d) p.f.geometry=d.geometry; else p.dead='Bị lô khác che phủ hoàn toàn'; }catch(e){} } }
   if(codes.has('D2')) for(const p of S.plots) if(inScope(p) && p.issues.some(i=>i.code==='D2')) p.dead='Lô điểm nằm trong đa giác — đã xóa';
   // phép hợp/trừ hình sinh thêm số lẻ: làm tròn 6 chữ số và dọn đỉnh trùng lần cuối
   if(codes.has('G12')||codes.has('G9')||codes.has('D1')) for(const p of S.plots){ if(!inScope(p)||p.dead||!isPoly(p)) continue;
