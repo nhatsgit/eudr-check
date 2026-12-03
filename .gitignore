@@ -1,0 +1,7 @@
+# Dữ liệu và tệp riêng: không đưa lên GitHub
+*.geojson
+*.json
+!ui/**/*.json
+*.zip
+*.rar
+.claude/
